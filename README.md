@@ -7,7 +7,7 @@
 ## 1. 專案目錄結構
 
 ```text
-wazuh-ai-evidence-verifier/
+test/
 ├── README.md                        # 專案說明與助教重跑指南
 ├── src/
 │   └── verify_ai_evidence.py        # 核心證據交叉比對驗證程式
@@ -32,5 +32,5 @@ wazuh-ai-evidence-verifier/
 
 1. **下載並進入專案根目錄**
    ```bash
-   git clone <你的-GitHub-儲存庫網址>
+   git clone <https://github.com/chencatrina28-ctrl/test.git>
    cd wazuh-ai-evidence-verifier
