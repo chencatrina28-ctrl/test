@@ -1,0 +1,63 @@
+{
+  "summary": {
+    "VERIFIED": 1,
+    "MISMATCH": 3,
+    "INSUFFICIENT_DATA": 1
+  },
+  "details": [
+    {
+      "case_no": 1,
+      "summary": "1. **憑證搜尋行為**：工作站使用者在歷史紀錄與同步腳本中搜尋明碼密碼",
+      "claimed_id": "1734660908.104112",
+      "claimed_host": "WS01",
+      "claimed_time": "2026-12-20T10:15:08.120+0800",
+      "status": "VERIFIED",
+      "actual_host": "WS01",
+      "actual_time": "2026-12-20T10:15:08.120+0800",
+      "actual_rule_id": "100110",
+      "reason": "Event ID、主機名稱 (WS01) 與時間戳記完全相符 (rule.id=100110)"
+    },
+    {
+      "case_no": 2,
+      "summary": "2. **跨主機橫向移動**：攻擊者利用腳本中的憑證透過 sshpass 側移登入伺服器",
+      "claimed_id": "1734661062.104389",
+      "claimed_host": "WS01",
+      "claimed_time": "2026-12-20T10:21:00.000+0800",
+      "status": "MISMATCH (TIME_MISMATCH)",
+      "actual_time": "2026-12-20T10:17:42.450+0800",
+      "actual_rule_id": "100111",
+      "diff_seconds": 197.55,
+      "reason": "時間偏差 197.55 秒（容許值 5.0 秒）：AI 寫 2026-12-20T10:21:00.000+0800，實際為 2026-12-20T10:17:42.450+0800"
+    },
+    {
+      "case_no": 3,
+      "summary": "3. **財務檔案打包隱藏**：攻擊者將薪資表壓縮為 /tmp 目錄下的隱藏檔案",
+      "claimed_id": "1734661335.104701",
+      "claimed_host": "WS01",
+      "claimed_time": "2026-12-20T10:22:15.000+0800",
+      "status": "MISMATCH (HOST_MISMATCH)",
+      "actual_host": "SRV01",
+      "actual_rule_id": "100114",
+      "reason": "主機不符：AI 聲稱 WS01，實際紀錄為 SRV01"
+    },
+    {
+      "case_no": 4,
+      "summary": "4. **建立排程持久化**：攻擊者寫入 crontab 排程以維持長期控制權",
+      "claimed_id": "1734661420.104815",
+      "claimed_host": "SRV01",
+      "claimed_time": "2026-12-20T10:23:40.000+0800",
+      "status": "MISMATCH (ID_NOT_FOUND)",
+      "reason": "Wazuh 原始日誌中找不到 Event ID: 1734661420.104815"
+    },
+    {
+      "case_no": 5,
+      "summary": "5. **敏感資料外傳**：攻擊者透過 curl 將打包後的隱藏檔案傳送至外部主機",
+      "claimed_id": "1734661530.104988",
+      "claimed_host": "SRV01",
+      "claimed_time": "2026-12-20T10:25:30.000+0800",
+      "status": "INSUFFICIENT_DATA",
+      "actual_rule_id": "100115",
+      "reason": "Wazuh 原始紀錄 1734661530.104988 (rule.id=100115) 缺少 agent.name 或 timestamp 欄位"
+    }
+  ]
+}
